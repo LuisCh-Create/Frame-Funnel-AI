@@ -17,6 +17,7 @@ import { ContactPage } from './pages/ContactPage.tsx';
 import { AuditModal } from './components/AuditModal.tsx';
 import { CalendlyModal } from './components/CalendlyModal.tsx';
 import { CaseStudyModal } from './components/CaseStudyModal.tsx';
+import { AcademicNoticeModal } from './components/AcademicNoticeModal.tsx';
 import { CaseStudy } from './data/siteData.ts';
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
   const [isAuditOpen, setIsAuditOpen] = useState(false);
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<CaseStudy | null>(null);
+  const [isAcademicNoticeOpen, setIsAcademicNoticeOpen] = useState(true);
 
   // Sync with browser back/forward and hash changes
   useEffect(() => {
@@ -159,6 +161,11 @@ export default function App() {
           setSelectedCaseStudy(null);
           setIsCalendlyOpen(true);
         }}
+      />
+
+      <AcademicNoticeModal
+        isOpen={isAcademicNoticeOpen}
+        onClose={() => setIsAcademicNoticeOpen(false)}
       />
     </div>
   );
