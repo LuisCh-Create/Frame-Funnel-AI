@@ -95,6 +95,14 @@ export const Footer: React.FC<FooterProps> = ({
                   Growth Attribution &amp; CRO
                 </button>
               </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('ecosystem')}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
+                  4-Phase MarTech Ecosystem
+                </button>
+              </li>
             </ul>
           </div>
 

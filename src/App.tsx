@@ -14,6 +14,7 @@ import { CaseStudiesPage } from './pages/CaseStudiesPage.tsx';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { BlogPage } from './pages/BlogPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
+import { EcosystemPage } from './pages/EcosystemPage.tsx';
 import { AuditModal } from './components/AuditModal.tsx';
 import { CalendlyModal } from './components/CalendlyModal.tsx';
 import { CaseStudyModal } from './components/CaseStudyModal.tsx';
@@ -25,7 +26,7 @@ export default function App() {
   const getInitialTab = (): string => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.replace('#', '');
-      if (['services', 'who-we-help', 'case-studies', 'about', 'blog', 'audit', 'contact'].includes(hash)) {
+      if (['services', 'who-we-help', 'ecosystem', 'case-studies', 'about', 'blog', 'audit', 'contact'].includes(hash)) {
         return hash;
       }
     }
@@ -42,7 +43,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (['services', 'who-we-help', 'case-studies', 'about', 'blog', 'audit', 'contact'].includes(hash)) {
+      if (['services', 'who-we-help', 'ecosystem', 'case-studies', 'about', 'blog', 'audit', 'contact'].includes(hash)) {
         setCurrentTab(hash);
       } else {
         setCurrentTab('home');
@@ -93,6 +94,13 @@ export default function App() {
 
         {currentTab === 'who-we-help' && (
           <WhoWeHelpPage
+            onOpenAudit={() => setIsAuditOpen(true)}
+            onOpenCalendly={() => setIsCalendlyOpen(true)}
+          />
+        )}
+
+        {currentTab === 'ecosystem' && (
+          <EcosystemPage
             onOpenAudit={() => setIsAuditOpen(true)}
             onOpenCalendly={() => setIsCalendlyOpen(true)}
           />

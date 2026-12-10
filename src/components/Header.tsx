@@ -19,6 +19,7 @@ export const Header: React.FC<HeaderProps> = ({
   const navLinks = [
     { id: 'services', label: 'Services' },
     { id: 'who-we-help', label: 'Who We Help' },
+    { id: 'ecosystem', label: 'Ecosystem' },
     { id: 'case-studies', label: 'Case Studies' },
     { id: 'about', label: 'About' },
     { id: 'blog', label: 'Blog' },
@@ -47,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         {/* Zone 2: Concise single-line nav links */}
-        <nav className="hidden lg:flex items-center lg:gap-5 xl:gap-7 text-sm font-medium text-neutral-400">
+        <nav className="hidden lg:flex items-center lg:gap-4 xl:gap-6 text-xs xl:text-sm font-medium text-neutral-400">
           {navLinks.map((link) => {
             const isActive = currentTab === link.id;
             return (

@@ -279,6 +279,30 @@ export const HomePage: React.FC<HomePageProps> = ({
             );
           })}
         </div>
+
+        {/* 4-Phase Data-to-Revenue Operating System Entry Banner */}
+        <div className="mt-10 p-6 sm:p-8 bg-[#0c0c12] border border-[#22222c] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-neutral-400">
+              <span className="text-amber-400">Visual MarTech Ecosystem Map</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>4-Phase Operating System</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-white tracking-tight">
+              See How Data Flows From First Click to Closed Revenue
+            </h3>
+            <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+              Inspect our interactive 4-phase architecture connecting Wix, GA4, Meta &amp; Google Ads, CRM pipelines, Looker/Power BI dashboards, and AI automation engines.
+            </p>
+          </div>
+          <button
+            onClick={() => onNavigate('ecosystem')}
+            className="px-6 py-3.5 bg-white text-black font-semibold text-xs uppercase tracking-wider hover:bg-neutral-200 transition-colors inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <span>Explore Ecosystem Map</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </section>
 
       {/* =========================================================
